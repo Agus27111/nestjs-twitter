@@ -1,0 +1,26 @@
+services:
+  twitter-be-service:
+    container_name: twitter-be-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - '3000:3000'
+
+    environment:
+      DATABASE_HOST: twitter-be-postgres
+
+    links:
+      - twitter-be-postgres
+
+  twitter-be-postgres:
+    container_name: twitter-be-postgres
+    image: postgres:latest
+    restart: on-failure
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: twitter-be
+      POSTGRES_PASSWORD: twitter-be
+      POSTGRES_DB: twitter-be
