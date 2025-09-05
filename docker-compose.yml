@@ -11,8 +11,11 @@ services:
     environment:
       DATABASE_HOST: twitter-be-postgres
 
-    links:
-      - twitter-be-postgres
+    volumes:
+      - .:/usr/src/app
+    command: npm run start:dev
+    depends_on:
+        - twitter-be-postgres
 
   twitter-be-postgres:
     container_name: twitter-be-postgres

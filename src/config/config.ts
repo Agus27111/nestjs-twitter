@@ -32,16 +32,16 @@ export default (): Config => {
     const nodeEnv = process.env.NODE_ENV || 'development';
     return {
     app: {
-        env: nodeEnv,
+      env: nodeEnv,
         port: parseInt(process.env.PORT ?? '3000'),
-    },
+  },
     database: {
         host: process.env.DATABASE_HOST || 'twitter-be-postgres', //sesuaikan dengan nama service di docker-compose.yml
         port: parseInt(process.env.DATABASE_PORT ?? '5432'),
         username: process.env.DATABASE_USERNAME || 'twitter-be',
         password: process.env.DATABASE_PASSWORD || 'twitter-be',
         database: process.env.DATABASE_NAME || 'twitter-be', //sesuaikan dengan nama database di docker-compose.yml
-        synchronize: nodeEnv === 'development',
+        synchronize: nodeEnv == 'development',
     },
     jwt: {
         secret: process.env.JWT_SECRET || 'secretKey123',
